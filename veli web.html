@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Velissya Caroline — Portfolio</title>
+<meta name="description" content="Portofolio Velissya Caroline: profil, pendidikan, sertifikat, keterampilan, portofolio, dan kontak.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#efe7e1; --paper:#ffffff; --ink:#3b3633; --muted:#6a645f;
+    --peach:#efd2bf; --blush:#e7c4c1; --taupe:#d5c9bf;
+    --accent:#e7b7aa; --accent-2:#f4e9e2;
+    --green:#17a26b;
+
+    --line:rgba(59,54,51,.12);
+    --shadow:0 14px 40px rgba(59,54,51,.10),0 2px 10px rgba(59,54,51,.06);
+    --radius:18px; --radius-sm:14px; --max:1100px;
+    --header-h:72px;
+
+    --reveal-dur:1.2s; --reveal-ease:cubic-bezier(.2,.9,.2,1); --stagger:140ms;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(700px 320px at 85% -40%, rgba(231,196,193,.30), transparent 70%),
+      radial-gradient(600px 280px at 12% 22%, rgba(239,210,191,.28), transparent 70%),
+      radial-gradient(720px 320px at 90% 78%, rgba(213,201,191,.25), transparent 70%),
+      var(--cream);
+    font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height:1.7;
+  }
+  .container{width:min(var(--max),92%); margin-inline:auto}
+  a{color:inherit; text-decoration:none}
+
+  /* ===== Header / Nav ===== */
+  .site-header{position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 4px 20px rgba(59,54,51,.06); height:var(--header-h)}
+  .nav-wrap{display:flex; align-items:center; justify-content:space-between; height:100%}
+  .brand{display:flex; align-items:center; gap:12px}
+  .logotype{font-weight:700; letter-spacing:.2px}
+  .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,var(--peach),var(--blush)); box-shadow:var(--shadow)}
+  .nav{display:flex; gap:8px; align-items:center}
+  .nav a{padding:10px 14px; border-radius:14px; color:var(--muted); font-weight:600; outline:0; transition:.2s}
+  .nav a:hover{background:rgba(59,54,51,.06); color:var(--ink)}
+  .nav a:focus-visible{box-shadow:0 0 0 3px #0002}
+  .nav a.active{background:#161616; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.16)}
+  .menu-toggle{display:none; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px}
+
+  /* ===== Komponen ===== */
+  .card{background:var(--paper); border-radius:var(--radius); border:1px solid var(--line); box-shadow:var(--shadow)}
+  .tag{display:inline-flex; gap:8px; align-items:center; padding:8px 10px; border-radius:999px; border:1px solid var(--line); background:#fff}
+  .muted{color:var(--muted)}
+
+  /* ===== Hero ===== */
+  #home{min-height:calc(100svh - var(--header-h)); display:grid; align-items:center}
+  .hero{display:grid; grid-template-columns:1fr 1.1fr; gap:28px; align-items:center; padding:28px 0 8px}
+  .portrait{width:clamp(180px, 36vw, 340px); aspect-ratio:1/1; border-radius:50%; object-fit:cover; border:6px solid #fff; box-shadow:0 18px 60px rgba(59,54,51,.18); display:block; margin-inline:auto}
+  .hello{font-family:"Playfair Display", Georgia, serif; font-weight:700; font-style:italic; letter-spacing:.4px; margin:0 0 12px; line-height:1.12; font-size:clamp(34px,4.4vw,56px)}
+  .sub{color:var(--muted); max-width:60ch}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid var(--line); background:#fff; font-weight:700; transition:.18s}
+  .btn:hover{transform:translateY(-1px); background:var(--accent-2)}
+  .btn.primary{background:var(--accent)}
+  .btn svg{width:18px; height:18px}
+
+  /* ===== Section ===== */
+  section{padding:56px 0; scroll-margin-top:calc(var(--header-h) + 10px)}
+  h2{font-family:"Playfair Display", Georgia, serif; font-size:clamp(28px,3.2vw,40px); margin:0 0 10px}
+
+  /* ===== About ===== */
+  #about{padding-block:clamp(32px,6vw,72px)}
+  #about h2{margin-bottom:20px}
+  #about .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:center}
+  .about-intro{padding:18px; transition:transform .2s, box-shadow .2s}
+  .about-intro:hover{transform:translateY(-2px); box-shadow:0 18px 44px rgba(59,54,51,.15)}
+  .about-intro:focus-visible{outline:3px solid color-mix(in oklab, var(--accent), #000 12%); outline-offset:2px}
+  .bio{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; list-style:none; padding:0}
+  .bio li{border:1px solid var(--line); background:#fff; border-radius:12px; padding:10px 12px}
+  .bio li span{display:block; font-size:.9rem; letter-spacing:.2px; color:var(--muted)}
+  .bio li strong{display:block; font-weight:700}
+  .about-photo{padding:14px; display:grid; place-items:center; background:transparent; border:1px solid var(--line); border-radius:var(--radius); transition:transform .2s, box-shadow .2s}
+  .about-photo:hover{transform:translateY(-2px); box-shadow:0 18px 44px rgba(59,54,51,.15)}
+  .about-photo:focus-visible{outline:3px solid color-mix(in oklab, var(--accent), #000 12%); outline-offset:2px}
+  .about-photo img{width:100%; max-width:320px; aspect-ratio:3/4; object-fit:cover; border-radius:16px; border:4px solid #fff; outline:1px solid var(--line); box-shadow:var(--shadow)}
+
+  /* ===== Education (horizontal) ===== */
+  .edu-row{position:relative}
+  .edu-track{display:grid; grid-auto-flow:column; grid-auto-columns:clamp(280px,32vw,360px); gap:14px; overflow:auto; padding:6px 6px 10px; scroll-snap-type:x mandatory; scrollbar-width:thin}
+  .edu-card{scroll-snap-align:start; display:grid; grid-template-columns:84px 1fr; align-items:center; gap:12px; padding:14px; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); transition:transform .22s ease, box-shadow .22s ease}
+  .edu-card:hover{transform:translateY(-2px); box-shadow:0 18px 40px rgba(59,54,51,.12)}
+  .edu-logo{width:84px; height:84px; border-radius:18px; overflow:hidden; display:grid; place-items:center; background:#fff; border:1px solid var(--line)}
+  .edu-logo img{width:100%; height:100%; object-fit:contain}
+  .edu-title{font-weight:800; margin:0 0 4px}
+  .edu-meta{color:var(--muted); font-size:.98rem}
+  .edu-row::after{content:""; position:absolute; left:10px; right:10px; bottom:2px; height:3px; background:linear-gradient(90deg,#d8c8be,#d8c8be 40%,transparent 40%); background-size:120px 3px; background-repeat:repeat-x; opacity:.4; pointer-events:none}
+  .edu-nav{position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:999px; border:1px solid var(--line); background:#fff; box-shadow:var(--shadow); display:grid; place-items:center; cursor:pointer; transition:.18s}
+  .edu-nav:hover{transform:translateY(-50%) scale(1.04)}
+  .edu-prev{left:-6px} .edu-next{right:-6px}
+  @media (max-width:760px){ .edu-nav{display:none} }
+
+  /* ===== Certificates ===== */
+  .cert-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .cert{padding:18px}
+  .thumb{border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#fff}
+  .thumb img{width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; display:block}
+  .pdfbox{width:100%; aspect-ratio:16/9; border:0; display:block}
+  .cert .meta{margin-top:10px}
+  .cert .meta strong{display:block}
+
+  /* ===== Skills ===== */
+  .skill-filter{display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 14px}
+  .chip{padding:8px 32px; border-radius:999px; background:#fff; border:1px solid var(--line); font-weight:600; cursor:pointer; transition:.18s}
+  .chip:hover{transform:translateY(-1px); background:var(--accent-2)}
+  .chip.active{background:#161616; color:#fff; box-shadow:0 10px 26px rgba(0,0,0,.16)}
+  .skills-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+  .skill{padding:14px; position:relative; overflow:hidden; transition:.22s}
+  .skill:hover{transform:translateY(-2px); box-shadow:0 18px 40px rgba(59,54,51,.12)}
+  .skill-head{display:flex; justify-content:space-between; align-items:center; gap:8px}
+  .icon{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+  .lvl{font-size:.85rem; padding:3px 8px; border-radius:999px; border:1px solid #d5efe4; background:#ecf7f1; color:#0f8054}
+  .bar{height:10px; border-radius:999px; background:#ecf7f1; border:1px solid #d5efe4; overflow:hidden}
+  .bar>span{display:block; height:100%; width:0; background:linear-gradient(90deg,#9be0c1,#43db9e); transition:width 1.2s var(--reveal-ease)}
+
+  /* ===== Portfolio (gambar utuh + judul saja) ===== */
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .p-card{padding:14px; position:relative; overflow:hidden}
+  .p-thumb{position:relative; aspect-ratio:16/10; border-radius:12px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); display:grid; place-items:center; background:#fff}
+  .p-thumb img{width:100%; height:100%; object-fit:contain; display:block; background:#fff}
+  .p-thumb::after{content:"Klik untuk perbesar"; position:absolute; inset:0; display:grid; place-items:center; font-weight:700; color:#fff; background:rgba(0,0,0,.28); opacity:0; transition:.2s}
+  .p-thumb:hover::after{opacity:1}
+  .p-title{margin:.6rem 0 0; font-weight:800}
+
+  /* Lightbox */
+  .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.84); display:none; align-items:center; justify-content:center; padding:24px; z-index:2000}
+  .lightbox.open{display:flex}
+  .lightbox-inner{max-width:min(92vw, 1100px); text-align:center}
+  .lightbox img{max-width:100%; max-height:86vh; border-radius:14px; box-shadow:var(--shadow); background:#fff}
+  .lightbox .cap{color:#fff; margin-top:10px}
+  .lightbox .close{position:absolute; top:18px; right:18px; width:42px; height:42px; border-radius:999px; border:1px solid #ffffff33; background:#ffffff1a; color:#fff; font-size:20px; cursor:pointer}
+
+  /* ===== Contact ===== */
+  .contact-top{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px}
+  .info-card{padding:14px; display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:center}
+  .info-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line); background:#fff}
+  .contact-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:14px}
+  form{display:grid; grid-template-columns:1fr; gap:12px}
+  input,textarea{width:100%; padding:12px 14px; border-radius:12px; background:#fff; border:1px solid rgba(59,54,51,.16); color:var(--ink); font:inherit}
+  textarea{min-height:140px; resize:vertical}
+  .submit{background:#f39a3d; color:#fff; border-color:#e08a2f}
+  .map-embed{width:100%; aspect-ratio:4/3; border:0; border-radius:14px; box-shadow:var(--shadow); border:1px solid var(--line)}
+
+  .info-card a.wa{color:var(--green); font-weight:700; text-decoration:none}
+  .info-card a.wa:hover,.info-card a.wa:focus{text-decoration:underline; outline:none}
+
+  footer{padding:34px 0 60px; color:var(--muted); text-align:center}
+
+  .reveal{opacity:0}
+  .reveal.in{opacity:1; animation:fadeUp var(--reveal-dur) var(--reveal-ease) both}
+  @keyframes fadeUp{0%{opacity:0; transform:translateY(24px)}100%{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important; animation:none!important}}
+
+  @media (max-width:1024px){
+    .hero{grid-template-columns:1fr}
+    #about .grid{grid-template-columns:1fr}
+    .cert-grid{grid-template-columns:repeat(2,1fr)}
+    .skills-grid{grid-template-columns:repeat(3,1fr)}
+    .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .nav{position:fixed; inset:var(--header-h) 12px auto 12px; background:#fff; padding:12px; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); display:none; flex-direction:column; z-index:90}
+    .nav.open{display:flex}
+    .menu-toggle{display:inline-block}
+    .cert-grid{grid-template-columns:1fr}
+    .skills-grid{grid-template-columns:repeat(2,1fr)}
+    .portfolio-grid{grid-template-columns:1fr}
+    .contact-top{grid-template-columns:1fr}
+    .bio{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#home" class="brand" aria-label="Beranda">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="26" height="26" fill="none" stroke="#3b3633" stroke-width="3"><circle cx="32" cy="32" r="24" fill="#fff" stroke="none"></circle><path d="M20 22 l6 20" /><path d="M18 22 h8" /><path d="M42 40 c-6 4 -14 0 -14 -8 s8 -12 14 -8" /></svg>
+      </span>
+      <span class="logotype">Velissya Caroline</span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+
+    <nav class="nav" id="siteNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HOME ===== -->
+  <section id="home" class="container">
+    <div class="hero">
+      <div class="reveal" style="--delay:120ms">
+        <img class="portrait" src="foto.jpg" alt="Foto Velissya Caroline" loading="eager" decoding="async">
+      </div>
+      <div class="reveal" style="--delay:240ms">
+        <h1 class="hello">Velissya Caroline</h1>
+        <p class="sub">Saya berasal dari Pulau Sumatera Utara, tepatnya di Tanah Karo, Berastagi. Saat ini menempuh pendidikan di Universitas Pendidikan Ganesha (Sistem Informasi, 2024). Tertarik pada pengembangan web & aplikasi berfokus pengguna.</p>
+        <div class="cta">
+          <a class="btn" href="https://www.linkedin.com/in/velissya-caroline-928a36388/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 0 1 7.5 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 2.48-2.5zM3 8.98h5v12H3v-12zM10 8.98h4.8v1.64h.07c.67-1.2 2.3-2.46 4.73-2.46 5.06 0 6 3.33 6 7.65v5.17h-5v-4.58c0-1.09-.02-2.49-1.52-2.49-1.52 0-1.75 1.18-1.75 2.41v4.66h-5v-12z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn primary" href="velmoy.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="container">
+    <h2>About Me</h2>
+    <div class="grid">
+      <article class="about-intro card reveal" tabindex="0" style="--delay:100ms">
+        <p class="muted" style="margin:0 0 8px">“Saya menyukai kesederhanaan, senang mengeksplor hal baru, dan menikmati proses belajar.”</p>
+        <ul class="bio">
+          <li><span>Nama</span><strong>Velissya Caroline</strong></li>
+          <li><span>Domisili</span><strong>Singaraja, Bali</strong></li>
+          <li><span>Email</span><strong><a href="mailto:velissyacaroline25@gmail.com">velissyacaroline25@gmail.com</a></strong></li>
+          <li><span>Telepon</span><strong>0822-1549-1753</strong></li>
+          <li><span>Minat</span><strong>Desain, produktivitas, organisasi event</strong></li>
+          <li><span>Keahlian</span><strong>Canva, Microsoft, Excel, UI dasar</strong></li>
+        </ul>
+      </article>
+
+      <aside class="about-photo card reveal" tabindex="0" style="--delay:240ms">
+        <img src="foto 2.jpg" alt="Potret Velissya Caroline — close-up di interior modern" width="320" height="426" loading="lazy" decoding="async">
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education" class="container">
+    <h2>Education</h2>
+    <div class="edu-row">
+      <button class="edu-nav edu-prev" type="button" aria-label="Scroll left">‹</button>
+      <div class="edu-track" id="eduTrack">
+        <article class="edu-card reveal"><div class="edu-logo" aria-hidden="true"><img src="tk.png" alt="Logo TK"></div><div><div class="edu-title">Taman Kanak-Kanak Elim Kairos Berastagi</div><div class="edu-meta">2011–2012</div></div></article>
+        <article class="edu-card reveal" style="--delay:var(--stagger)"><div class="edu-logo" aria-hidden="true"><img src="sd.png" alt="Logo SD"></div><div><div class="edu-title">SD Negeri 3 Berastagi</div><div class="edu-meta">2012–2018</div></div></article>
+        <article class="edu-card reveal" style="--delay:calc(var(--stagger)*2)"><div class="edu-logo" aria-hidden="true"><img src="smp.png" alt="Logo SMP"></div><div><div class="edu-title">SMP Negeri 1 Berastagi</div><div class="edu-meta">2018–2021</div></div></article>
+        <article class="edu-card reveal" style="--delay:calc(var(--stagger)*3)"><div class="edu-logo" aria-hidden="true"><img src="sma.png" alt="Logo SMA"></div><div><div class="edu-title">SMA Negeri 1 Berastagi</div><div class="edu-meta">2021–2024 • OSIS</div></div></article>
+        <article class="edu-card reveal" style="--delay:calc(var(--stagger)*4)"><div class="edu-logo" aria-hidden="true"><img src="undiksha.png" alt="Logo Universitas Pendidikan Ganesha"></div><div><div class="edu-title">Universitas Pendidikan Ganesha</div><div class="edu-meta">2024–Sekarang • Sistem Informasi</div></div></article>
+      </div>
+      <button class="edu-nav edu-next" type="button" aria-label="Scroll right">›</button>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATES ===== -->
+  <section id="certificates" class="container">
+    <h2>Certificates</h2>
+    <div class="cert-grid">
+      <article class="card cert reveal">
+        <a class="thumb" href="id.png" target="_blank" rel="noopener"><img src="id.png" alt="Introduction Day 2025 — Koordinator Sie Humas & PP"></a>
+        <div class="meta"><strong>Introduction Day 2025</strong><span class="muted">Koordinator Sie Humas & PP</span></div>
+      </article>
+      <article class="card cert reveal" style="--delay:var(--stagger)">
+        <a class="thumb" href="okf.png" target="_blank" rel="noopener"><img src="okf.png" alt="OKF 2025 — Koordinator Sie Humas & PP"></a>
+        <div class="meta"><strong>OKF 2025</strong><span class="muted">Koordinator Sie Humas & PP</span></div>
+      </article>
+      <article class="card cert reveal" style="--delay:calc(var(--stagger)*2)">
+        <a class="thumb" href="Baksos.png" target="_blank" rel="noopener"><img src="Baksos.png" alt="Bakti Sosial 2025 — Koordinator Sie Kesekretariatan"></a>
+        <div class="meta"><strong>Bakti Sosial 2025</strong><span class="muted">Koordinator Sie Kesekretariatan</span></div>
+      </article>
+      <article class="card cert reveal" style="--delay:calc(var(--stagger)*3)">
+        <div class="thumb">
+          <object class="pdfbox" data="CSS.pdf#toolbar=0&zoom=page-width" type="application/pdf"><a href="CSS.pdf" target="_blank" rel="noopener" class="tag">Buka CSS.pdf</a></object>
+        </div>
+        <div class="meta"><strong>CSS — Certificate</strong><span class="muted">PDF Preview</span></div>
+      </article>
+      <article class="card cert reveal" style="--delay:calc(var(--stagger)*4)">
+        <div class="thumb">
+          <object class="pdfbox" data="JavaScript.pdf#toolbar=0&zoom=page-width" type="application/pdf"><a href="JavaScript.pdf" target="_blank" rel="noopener" class="tag">Buka JavaScript.pdf</a></object>
+        </div>
+        <div class="meta"><strong>JavaScript — Certificate</strong><span class="muted">PDF Preview</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="container">
+    <h2>Skills</h2>
+    <div class="skill-filter" role="tablist" aria-label="Filter skills">
+      <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="chip" data-filter="web" role="tab">Web</button>
+      <button class="chip" data-filter="data" role="tab">Data</button>
+      <button class="chip" data-filter="design" role="tab">Design</button>
+      <button class="chip" data-filter="product" role="tab">Productivity</button>
+    </div>
+    <div class="skills-grid">
+      <article class="card skill reveal" data-cat="web"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">🧱</span><strong>HTML</strong></div><span class="lvl">Basic</span></div><div class="bar"><span style="width:75%"></span></div></article>
+      <article class="card skill reveal" data-cat="web" style="--delay:var(--stagger)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">🎨</span><strong>CSS</strong></div><span class="lvl">Basic</span></div><div class="bar"><span style="width:70%"></span></div></article>
+      <article class="card skill reveal" data-cat="web" style="--delay:calc(var(--stagger)*2)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">⚡</span><strong>JavaScript</strong></div><span class="lvl">Basic</span></div><div class="bar"><span style="width:60%"></span></div></article>
+      <article class="card skill reveal" data-cat="web" style="--delay:calc(var(--stagger)*3)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">🐘</span><strong>PHP</strong></div><span class="lvl">Basic</span></div><div class="bar"><span style="width:55%"></span></div></article>
+      <article class="card skill reveal" data-cat="data" style="--delay:calc(var(--stagger)*4)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">🗃️</span><strong>SQL</strong></div><span class="lvl">Basic</span></div><div class="bar"><span style="width:62%"></span></div></article>
+      <article class="card skill reveal" data-cat="data" style="--delay:calc(var(--stagger)*5)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">📊</span><strong>Excel</strong></div><span class="lvl">Intermediate</span></div><div class="bar"><span style="width:78%"></span></div></article>
+      <article class="card skill reveal" data-cat="design" style="--delay:calc(var(--stagger)*6)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">🖌️</span><strong>Canva</strong></div><span class="lvl">Advanced</span></div><div class="bar"><span style="width:85%"></span></div></article>
+      <article class="card skill reveal" data-cat="design" style="--delay:calc(var(--stagger)*7)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">🧭</span><strong>UI/UX Basics</strong></div><span class="lvl">Basic</span></div><div class="bar"><span style="width:65%"></span></div></article>
+      <article class="card skill reveal" data-cat="product" style="--delay:calc(var(--stagger)*8)"><div class="skill-head"><div style="display:flex;align-items:center;gap:8px"><span class="icon">📑</span><strong>Microsoft (Word/PPT)</strong></div><span class="lvl">Advanced</span></div><div class="bar"><span style="width:80%"></span></div></article>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO (judul saja) ===== -->
+  <section id="portfolio" class="container">
+    <h2>Portfolio</h2>
+    <div class="portfolio-grid">
+      <article class="card p-card reveal">
+        <a class="p-thumb" href="Portopolio 1.jpg" data-title="AccesPoint GOR undiksha jineng dalem" aria-label="Perbesar — AccesPoint GOR undiksha jineng dalem">
+          <img src="Portopolio 1.jpg" alt="AccesPoint GOR undiksha jineng dalem" loading="lazy" decoding="async" width="1200" height="750">
+        </a>
+        <h3 class="p-title">AccesPoint GOR undiksha jineng dalem</h3>
+      </article>
+
+      <article class="card p-card reveal" style="--delay:var(--stagger)">
+        <a class="p-thumb" href="portopolio 2.jpg" data-title="nextcloud" aria-label="Perbesar — nextcloud">
+          <img src="portopolio 2.jpg" alt="nextcloud" loading="lazy" decoding="async" width="1200" height="750">
+        </a>
+        <h3 class="p-title">nextcloud</h3>
+      </article>
+
+      <article class="card p-card reveal" style="--delay:calc(var(--stagger)*2)">
+        <a class="p-thumb" href="portopolio 3.jpg" data-title="web permainan tradisional" aria-label="Perbesar — web permainan tradisional">
+          <img src="portopolio 3.jpg" alt="web permainan tradisional" loading="lazy" decoding="async" width="1200" height="750">
+        </a>
+        <h3 class="p-title">web permainan tradisional</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+    <button class="close" type="button" aria-label="Tutup">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" alt="">
+      <div class="cap" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <div class="contact-top">
+      <div class="card info-card"><span class="info-ico" aria-hidden="true">✉️</span><div><div class="muted">Email</div><strong><a href="mailto:velissyacaroline25@gmail.com">velissyacaroline25@gmail.com</a></strong></div></div>
+      <div class="card info-card">
+        <span class="info-ico" aria-hidden="true">📞</span>
+        <div><div class="muted">Phone (WhatsApp)</div><strong><a class="wa" href="https://wa.me/6282215491753?text=Halo%20Velissya%2C%20saya%20ingin%20menghubungi%20Anda%20via%20website." target="_blank" rel="noopener">+62 822-1549-1753</a></strong></div>
+      </div>
+      <div class="card info-card"><span class="info-ico" aria-hidden="true">📍</span><div><div class="muted">Address</div><strong>Jalan Bisma No 76, Singaraja, Bali</strong></div></div>
+    </div>
+
+    <div class="contact-grid">
+      <form id="contactForm" class="card" style="padding:14px">
+        <input type="text" name="nama" placeholder="Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="text" name="subjek" placeholder="Subject" />
+        <textarea name="pesan" placeholder="Message" required></textarea>
+        <input type="text" name="hp" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="btn submit" type="submit">Send Message</button>
+        <small class="muted">Jika aplikasi email tidak terbuka, kirim manual ke <a href="mailto:velissyacaroline25@gmail.com">velissyacaroline25@gmail.com</a>.</small>
+      </form>
+
+      <aside class="reveal" style="--delay:var(--stagger)">
+        <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jalan+Bisma+No+76,+Singaraja,+Bali&output=embed" title="Lokasi: Jalan Bisma No 76, Singaraja, Bali"></iframe>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="year"></span> Velissya Caroline • Personal Website •</footer>
+
+<script>
+  const $ = (q, c = document) => c.querySelector(q);
+  const $$ = (q, c = document) => [...c.querySelectorAll(q)];
+  $('#year').textContent = new Date().getFullYear();
+
+  const btnMenu = $('.menu-toggle');
+  const nav = $('#siteNav');
+  btnMenu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btnMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', e => { if(e.target.matches('a')) nav.classList.remove('open'); });
+
+  const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+  $$('#siteNav a').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if(id.startsWith('#') && $(id)){
+        e.preventDefault();
+        const top = $(id).getBoundingClientRect().top + window.scrollY - (headerH + 8);
+        window.scrollTo({ top, behavior:'smooth' });
+      }
+    });
+  });
+
+  const sections = ['#home','#about','#education','#certificates','#skills','#portfolio','#contact'].map(id=>({id,el:$(id)})).filter(s=>s.el);
+  const activate = id => { $$('#siteNav a').forEach(x=>x.classList.remove('active')); const link = $(`#siteNav a[href="${id}"]`); if(link) link.classList.add('active'); };
+  const onScroll = () => { const y = window.scrollY + headerH + 20; let cur = sections[0].id; for(const s of sections){ if(s.el.offsetTop <= y) cur = s.id; } activate(cur); };
+  window.addEventListener('scroll', onScroll, { passive:true }); window.addEventListener('load', onScroll);
+
+  const io = new IntersectionObserver((ents)=>{ ents.forEach(ent=>{ if(ent.isIntersecting){ ent.target.classList.add('in'); } }); }, { rootMargin:"0px 0px -10% 0px", threshold:0.12 });
+  $$('.reveal').forEach(el=>io.observe(el));
+
+  $('#contactForm').addEventListener('submit', ev=>{
+    ev.preventDefault();
+    const d = new FormData(ev.target);
+    if(d.get('hp')) return;
+    const nama = encodeURIComponent(d.get('nama'));
+    const email = encodeURIComponent(d.get('email'));
+    const subjek = encodeURIComponent(d.get('subjek') || 'Kontak dari Website');
+    const pesan = encodeURIComponent(`Halo, saya ${nama} (${email}).\n\n${d.get('pesan')}\n\n— dikirim dari website personal.`);
+    window.location.href = `mailto:velissyacaroline25@gmail.com?subject=${subjek}&body=${pesan}`;
+  });
+
+  const eduTrack = document.getElementById('eduTrack');
+  const prevBtn = document.querySelector('.edu-prev');
+  const nextBtn = document.querySelector('.edu-next');
+  const scrollByOne = () => Math.min(eduTrack.clientWidth * 0.9, 360);
+  prevBtn.addEventListener('click', ()=> eduTrack.scrollBy({left: -scrollByOne(), behavior:'smooth'}));
+  nextBtn.addEventListener('click', ()=> eduTrack.scrollBy({left:  scrollByOne(), behavior:'smooth'}));
+
+  const chips = $$('.chip[data-filter]');
+  chips.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      chips.forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      $$('#skills .skill').forEach(card=>{
+        const show = f === 'all' || (card.dataset.cat || '').includes(f);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* Lightbox portfolio */
+  const lb = $('#lightbox'), lbImg = $('#lightboxImg'), lbCap = $('#lightboxCap');
+  const openLB = (src, title, alt='') => { lbImg.src = src; lbImg.alt = alt; lbCap.textContent = title || ''; lb.classList.add('open'); };
+  const closeLB = () => lb.classList.remove('open');
+  $$('.p-thumb').forEach(link=>{
+    link.addEventListener('click', e=>{
+      e.preventDefault();
+      const src = link.getAttribute('href');
+      const title = link.dataset.title || link.parentElement.querySelector('.p-title')?.textContent || '';
+      const alt = link.querySelector('img')?.alt || '';
+      openLB(src, title, alt);
+    });
+  });
+  lb.addEventListener('click', e=>{ if(e.target === lb) closeLB(); });
+  lb.querySelector('.close').addEventListener('click', closeLB);
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLB(); });
+</script>
+</body>
+</html>
